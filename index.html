@@ -21,6 +21,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Great+Vibes&display=swap" rel="stylesheet">
 <style>
+  /* ===== PALETA ===== */
   :root{
     --dark:#3B3A2A;
     --moss:#8A9468;
@@ -1256,6 +1257,17 @@
   function toggleSong(){ song.paused ? playSong(false) : (song.pause(), setPlaying(false)); }
   badge.addEventListener('click', toggleSong);
   mini.addEventListener('click', toggleSong);
+
+  /* muzika staje kad se ode sa stranice (drugi tab, druga aplikacija, zaključan ekran) i nastavlja po povratku */
+  let resumeOnReturn = false;
+  function pauseForAway(){
+    if (!song.paused) { resumeOnReturn = true; song.pause(); setPlaying(false); }
+  }
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) pauseForAway();
+    else if (resumeOnReturn) { resumeOnReturn = false; playSong(true); }
+  });
+  addEventListener('pagehide', pauseForAway);
 
   /* koverta: otvori, srce izađe i dođe napred, pa sajt */
   let stage = 0, autoT;
