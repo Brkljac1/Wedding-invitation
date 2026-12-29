@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- verzija: muzika-staje-2 -->
+<!-- verzija: tamni-rezim-3 -->
 <html lang="sr">
 <head>
 <meta charset="UTF-8">
@@ -718,6 +718,18 @@
   .bye strong{display:inline-block!important;padding:.1em .35em .2em;overflow:visible}
   .bye .bye-ex{font-family:var(--serif);font-style:italic;font-weight:500;font-size:.62em;margin-left:.08em;vertical-align:.12em}
   .st.bye{translate:none!important;transition:opacity .7s ease;transition-delay:calc(var(--i,0) * 90ms + .5s)}
+    .bye small{display:block;margin-top:.2rem}
+
+  /* napomena za Samsung Internet u tamnom režimu */
+  .dark-note{position:fixed;left:.8rem;right:.8rem;top:calc(.8rem + env(safe-area-inset-top,0px));z-index:50;
+    background:#FBF7EE;color:#3B3A2A;border-radius:16px;padding:1rem 1.1rem;box-shadow:0 10px 30px rgba(0,0,0,.4);
+    font-family:var(--serif);font-size:1.1rem;line-height:1.4;text-align:center}
+  .dark-note[hidden]{display:none}
+  .dn-btns{display:flex;gap:.6rem;justify-content:center;margin:.7rem 0 .5rem;flex-wrap:wrap}
+  .dn-chrome,.dn-close{border-radius:999px;padding:.6rem 1.2rem;font-family:var(--serif);font-weight:700;font-size:1.05rem;text-decoration:none;cursor:pointer}
+  .dn-chrome{background:#5A5F3F;color:#FBF7EE;border:0}
+  .dn-close{background:transparent;color:#3B3A2A;border:1.5px solid #3B3A2A}
+  .dark-note small{font-style:italic;opacity:.85;font-size:.95rem}
     @media (prefers-reduced-motion: reduce){
     *,*::before,*::after{transition-duration:.01ms!important;animation:none!important}
   }
@@ -877,6 +889,15 @@
 </svg>
 
 <!-- ===== EKRAN SA KOVERTOM ===== -->
+
+<div class="dark-note" id="darkNote" hidden>
+  <p>Vaš pregledač prikazuje pozivnicu u tamnom režimu, pa boje nisu prave.</p>
+  <div class="dn-btns">
+    <a class="dn-chrome" id="dnChrome" href="#">Otvori u Chrome-u</a>
+    <button type="button" class="dn-close" id="dnClose">U redu</button>
+  </div>
+  <small id="dnHow">Ili u Samsung Internetu: meni (tri crtice) → isključite „Tamni režim”.</small>
+</div>
 <div class="scene lily" id="scene">
   <div class="scene-title"><span>Pozvani ste na venčanje</span>Jovane i Vlajka</div>
 
@@ -1379,6 +1400,33 @@
     if (e.isIntersecting || e.boundingClientRect.top < 0) floatCue.classList.remove('show');
     else if (!scrolledOnce) floatCue.classList.add('show');
   }), {threshold:0.2}).observe(lace);
+
+  /* Neki pregledači sami potamne sajt kad je telefon u tamnom režimu. Prepoznamo to i gostu kažemo kako da vidi prave boje. */
+  (function(){
+    const ua = navigator.userAgent || '';
+    const darkOS = matchMedia && matchMedia('(prefers-color-scheme: dark)').matches;
+    const samsung = /SamsungBrowser/i.test(ua);
+    // Chrome-ov "automatski tamni sajtovi": element sa bojom "canvas" tada nije beo
+    let chromeAutoDark = false;
+    try {
+      const d = document.createElement('div');
+      d.style.cssText = 'display:none;background-color:canvas;color-scheme:light';
+      document.body.appendChild(d);
+      chromeAutoDark = getComputedStyle(d).backgroundColor.replace(/\s/g,'') !== 'rgb(255,255,255)';
+      d.remove();
+    } catch(e) {}
+    if (!(samsung && darkOS) && !chromeAutoDark) return;
+    const note = document.getElementById('darkNote');
+    const chromeBtn = document.getElementById('dnChrome');
+    if (samsung) {
+      chromeBtn.href = 'intent://' + location.href.replace(/^https?:\/\//, '') + '#Intent;scheme=https;package=com.android.chrome;end';
+    } else {
+      chromeBtn.remove();
+      document.getElementById('dnHow').textContent = 'U Chrome-u: tri tačke → Podešavanja → Tema → isključite „Primeni tamnu temu na sajtove kada je moguće”, pa otvorite pozivnicu ponovo.';
+    }
+    document.getElementById('dnClose').addEventListener('click', () => { note.hidden = true; });
+    note.hidden = false;
+  })();
 </script>
 </body>
 </html>
