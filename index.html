@@ -4,6 +4,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="theme-color" content="#3a3a2a">
+<meta name="color-scheme" content="only light">
+<meta name="supported-color-schemes" content="light only">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- PREGLED LINKA (WhatsApp, Viber, Messenger...): slika preview.jpg mora biti u istom repozitorijumu pored index.html -->
 <meta property="og:type" content="website">
@@ -24,6 +26,7 @@
 <style>
   /* ===== PALETA ===== */
   :root{
+    color-scheme: only light;
     --dark:#3B3A2A;
     --moss:#8A9468;
     --beige:#F6F0E4;
@@ -709,6 +712,12 @@
     font-family:var(--serif);font-style:italic;font-weight:600;font-size:1.1rem;white-space:nowrap;box-shadow:0 8px 20px -6px rgba(40,36,20,.35);transition:opacity .5s, transform .5s}
   .sound-pill svg{width:1.4em;height:1.4em;color:#8C7350}
   .sound-pill.show{opacity:1;transform:translate(-50%,0)}
+    @media (prefers-color-scheme: dark){ :root{color-scheme: only light} html,body{background:var(--bg)} }
+
+  /* "Vidimo se!": dovoljno mesta oko rukopisnih slova i mirniji uzvičnik */
+  .bye strong{display:inline-block!important;padding:.1em .35em .2em;overflow:visible}
+  .bye .bye-ex{font-family:var(--serif);font-style:italic;font-weight:500;font-size:.62em;margin-left:.08em;vertical-align:.12em}
+  .st.bye{translate:none!important;transition:opacity .7s ease;transition-delay:calc(var(--i,0) * 90ms + .5s)}
     @media (prefers-reduced-motion: reduce){
     *,*::before,*::after{transition-duration:.01ms!important;animation:none!important}
   }
@@ -1094,7 +1103,7 @@
 
     <div class="st full bye" style="--i:13">
       
-      <strong>Vidimo se!</strong>
+      <strong>Vidimo se<span class="bye-ex">!</span></strong>
       <small>Jovana i Vlajko</small>
     </div>
 
