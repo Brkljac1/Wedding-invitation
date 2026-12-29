@@ -736,7 +736,12 @@
   body .hl-top,body .sc-row b{color:transparent!important;-webkit-background-clip:text!important;background-clip:text!important;background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAIAAAD91JpzAAAAEklEQVR4XmPsKQ5gYGBgYgADABAaAVOTO6I9AAAAAElFTkSuQmCC)!important;background-size:100% 100%!important;text-shadow:none!important}
   body .cl .inv .dt,body .sc-row,body .sc-place{color:transparent!important;-webkit-background-clip:text!important;background-clip:text!important;background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAIAAAD91JpzAAAAEklEQVR4XmMMDbFnYGBgYgADAAsgAOxTkDugAAAAAElFTkSuQmCC)!important;background-size:100% 100%!important;text-shadow:none!important}
 
-  @media (prefers-reduced-motion: reduce){
+
+  /* rukopisna slova izlaze van svog okvira; okvir proširen da se ne seku */
+  body .hl-top, body .hl-names, body .cl .inv .inv-lead, body .hd-text strong, body .sc-in strong{padding:.12em .45em .18em!important;margin-left:-.45em!important;margin-right:-.45em!important}
+  body .cl .inv .inv-lead span{padding:0 .3em}
+  body .hl-date, body .cl .inv .dt, body .cl .inv .pl, body .sc-row, body .sc-place{padding:0 .2em .08em}
+    @media (prefers-reduced-motion: reduce){
     *,*::before,*::after{transition-duration:.01ms!important;animation:none!important}
   }
 </style>
